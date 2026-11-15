@@ -9,9 +9,10 @@ package com.mycompany.sistempenyewaanalatcamping;
  * @author sefir
  */
 
+import java.io.Serializable;
+public class Pelanggan implements Serializable {
 
-public class Pelanggan {
-
+    private static final long serialVersionUID = 1L;
     private String idPelanggan;
     private String nama;
 

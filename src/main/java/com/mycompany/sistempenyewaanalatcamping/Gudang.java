@@ -9,8 +9,11 @@ package com.mycompany.sistempenyewaanalatcamping;
  * @author sefir
  */
 
-public class Gudang {
+import java.io.Serializable;
 
+public class Gudang implements Serializable {
+
+    private static final long serialVersionUID = 1L;
     private String namaGudang;
     private String lokasi;
     private int kapasitas;

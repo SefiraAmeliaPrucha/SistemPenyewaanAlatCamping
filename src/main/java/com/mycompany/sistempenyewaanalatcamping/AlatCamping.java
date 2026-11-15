@@ -8,7 +8,11 @@ package com.mycompany.sistempenyewaanalatcamping;
  *
  * @author sefir
  */
-public abstract class AlatCamping {
+import java.io.Serializable;
+
+public abstract class AlatCamping implements Serializable {
+
+    private static final long serialVersionUID = 1L;
     private String kodeAlat;
     private String namaAlat;
     private double hargaSewa;

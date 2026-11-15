@@ -10,39 +10,36 @@ package com.mycompany.sistempenyewaanalatcamping;
  */
 public class TransaksiPenyewaan {
 
-    public void prosesSewa(
-            Pelanggan pelanggan,
-            AlatCamping alat) {
+    public boolean prosesSewa(Pelanggan pelanggan,AlatCamping alat) {
 
-        System.out.println("\n=== PROSES TRANSAKSI PENYEWAAN ===");
+    System.out.println("\n=== PROSES TRANSAKSI PENYEWAAN ===");
 
-        if (pelanggan == null) {
-            System.out.println("Pelanggan tidak ditemukan!");
-            return;
-        }
-        if (alat == null) {
-            System.out.println("Alat tidak ditemukan!");
-            return;
-        }
-        System.out.println("ID Pelanggan : "
-                + pelanggan.getIdPelanggan());
-        System.out.println("Nama         : "
-                + pelanggan.getNama());
-        System.out.println("Kode Alat    : "
-                + alat.getKodeAlat());
-        System.out.println("Nama Alat    : "
-                + alat.getNamaAlat());
-        System.out.println("Harga Sewa   : Rp"
-                + alat.getHargaSewa());
+    if (pelanggan == null) {
+        System.out.println("Pelanggan tidak ditemukan!");
+        return false;
+    }
 
-        if (alat.getStok() <= 0) {
-            System.out.println("Transaksi gagal. Stok alat habis!");
-            return;
-        }
-        alat.sewa();
+    if (alat == null) {
+        System.out.println("Alat tidak ditemukan!");
+        return false;
+    }
 
-        System.out.println("Status       : Transaksi berhasil!");
-        System.out.println("Sisa Stok    : " + alat.getStok());
+    System.out.println("ID Pelanggan : " + pelanggan.getIdPelanggan());
+    System.out.println("Nama         : " + pelanggan.getNama());
+    System.out.println("Kode Alat    : " + alat.getKodeAlat());
+    System.out.println("Nama Alat    : " + alat.getNamaAlat());
+    System.out.println("Harga Sewa   : Rp" + alat.getHargaSewa());
+
+    if (alat.getStok() <= 0) {
+        System.out.println("Transaksi gagal. Stok alat habis!");
+        return false;
+    }
+
+    alat.sewa();
+
+    System.out.println("Status       : Transaksi berhasil!");
+    System.out.println("Sisa Stok    : " + alat.getStok());
+
+    return true;
     }
 }
-

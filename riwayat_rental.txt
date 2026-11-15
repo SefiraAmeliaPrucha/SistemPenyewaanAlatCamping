@@ -1,0 +1,4 @@
+Sistem rental dibuat dengan data awal.
+Sistem rental dibuat dengan data awal.
+Pelanggan Budi berhasil menyewa Tenda Dome. Sisa stok: 4
+Pelanggan Siti berhasil menyewa Kompor Portable. Sisa stok: 2

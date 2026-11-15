@@ -203,6 +203,7 @@ public class SistemPenyewaanAlatCamping {
         }
 
         rental.tambahAlat(alatBaru);
+        rental.catatAktivitas("Alat baru ditambahkan: " + nama + " dengan kode " + kode);
 
         System.out.println("Alat berhasil ditambahkan!");
         System.out.println("Jumlah alat sekarang: "
@@ -226,8 +227,7 @@ public class SistemPenyewaanAlatCamping {
 
         System.out.println("\nJumlah alat: "
                 + rental.getDaftarAlat().size());
-        System.out.println("Total objek dibuat: "
-                + AlatCamping.getTotalAlat());
+       
     }
 
     // Menu pencarian dan penyewaan
@@ -260,8 +260,20 @@ public class SistemPenyewaanAlatCamping {
                 String kode = sc.nextLine();
 
                 AlatCamping alat = cariAlatByKode(kode);
+
                 alat.tampilkanInfo();
-                alat.sewa();
+
+                if (alat.getStok() > 0) {
+                    alat.sewa();
+
+                    rental.catatAktivitas(
+                            "Alat " + alat.getNamaAlat()
+                            + " disewa. Sisa stok: " + alat.getStok()
+                    );
+                } else {
+                    System.out.println("Stok alat habis.");
+                }
+
                 break;
 
             default:
@@ -335,6 +347,7 @@ public class SistemPenyewaanAlatCamping {
                             new Pelanggan(id, nama);
 
                     rental.tambahPelanggan(pelangganBaru);
+                    rental.catatAktivitas("Pelanggan baru ditambahkan: " + nama  + " dengan ID " + id);
 
                     System.out.println(
                             "Pelanggan berhasil ditambahkan.");
@@ -398,9 +411,18 @@ public class SistemPenyewaanAlatCamping {
         }
 
         TransaksiPenyewaan transaksi =
-                new TransaksiPenyewaan();
+        new TransaksiPenyewaan();
 
-        transaksi.prosesSewa(pelanggan, alat);
+        boolean berhasil = transaksi.prosesSewa(pelanggan, alat);
+
+        if (berhasil) {
+            rental.catatAktivitas(
+                    "Pelanggan " + pelanggan.getNama()
+                    + " berhasil menyewa " + alat.getNamaAlat()
+                    + ". Sisa stok: " + alat.getStok()
+            );
+        }    
+
     }
 
     public static void main(String[] args) {
@@ -408,37 +430,54 @@ public class SistemPenyewaanAlatCamping {
         Scanner sc = new Scanner(System.in);
         boolean berjalan = true;
 
-        // Membuat objek RentalAlatCamping
+        
+        rental = RentalAlatCamping.muatData();
+
+    if (rental == null) {
+
+        System.out.println("Membuat data rental baru...");
+
         rental = new RentalAlatCamping();
 
-        // Membuat objek alat dari luar RentalAlatCamping
-        AlatCamping tenda = new Tenda("T001", "Tenda Dome", 50000, 5, 4);
+        // Membuat objek alat
+        AlatCamping tenda =
+            new Tenda("T001", "Tenda Dome", 50000, 5, 4);
 
-        AlatCamping kompor = new Kompor("K001", "Kompor Portable", 20000, 3, "Gas");
+        AlatCamping kompor =
+            new Kompor("K001", "Kompor Portable", 20000, 3, "Gas");
 
-        AlatCamping carrier = new Carrier("C001", "Carrier Gunung", 30000, 4, 60);
+        AlatCamping carrier =
+            new Carrier("C001", "Carrier Gunung", 30000, 4, 60);
 
-        AlatCamping matras = new Matras("M001", "Matras Camping", 10000, 8, "Aluminium");
+        AlatCamping matras =
+            new Matras("M001", "Matras Camping", 10000, 8, "Aluminium");
 
-        // Memasukkan objek ke dalam RentalAlatCamping
+        // Memasukkan alat ke rental
         rental.tambahAlat(tenda);
         rental.tambahAlat(kompor);
         rental.tambahAlat(carrier);
         rental.tambahAlat(matras);
 
-        // Tiga data awal untuk HashMap
         // Membuat objek pelanggan
         Pelanggan p1 = new Pelanggan("P001", "Budi");
         Pelanggan p2 = new Pelanggan("P002", "Siti");
         Pelanggan p3 = new Pelanggan("P003", "Andi");
 
-        // Memasukkan pelanggan ke dalam rental
+        // Memasukkan pelanggan ke rental
         rental.tambahPelanggan(p1);
         rental.tambahPelanggan(p2);
         rental.tambahPelanggan(p3);
 
-        // Membuat objek transaksi
-        TransaksiPenyewaan transaksi = new TransaksiPenyewaan();
+        rental.catatAktivitas(
+            "Sistem rental dibuat dengan data awal."
+        );
+
+    } else {
+
+        System.out.println("Data sebelumnya berhasil dipulihkan.");
+    }
+
+ 
 
         System.out.println("======================================");
         System.out.println(" SISTEM PENYEWAAN ALAT CAMPING");
@@ -454,8 +493,11 @@ public class SistemPenyewaanAlatCamping {
             System.out.println("6. Pencarian dan penyewaan alat");
             System.out.println("7. Pengujian interface dan instanceof");
             System.out.println("8. Kelola data pelanggan");
-            System.out.println("9. Keluar");
-            System.out.print("Pilih menu [1-9]: ");
+            System.out.println("9. Simpan data objek (Serialization)");
+            System.out.println("10. Muat data objek (Deserialization)");
+            System.out.println("11. Tampilkan riwayat aktivitas");
+            System.out.println("12. Keluar");
+            System.out.print("Pilih menu [1-12]: ");
 
             try {
                 int pilihan = Integer.parseInt(
@@ -494,15 +536,40 @@ public class SistemPenyewaanAlatCamping {
                         menuPelanggan(sc);
                         break;
 
+                    
                     case 9:
+                        rental.simpanData();
+                        break;
+
+                    case 10:
+
+                        RentalAlatCamping dataMuat =
+                            RentalAlatCamping.muatData();
+
+                        if (dataMuat != null) {
+                            rental = dataMuat;
+                            System.out.println("Data berhasil diterapkan ke program.");
+                        } else {
+                            System.out.println("Data tidak dapat dimuat.");
+                        }
+
+                        break;
+
+                    case 11:
+                        rental.tampilkanLog();
+                        break;
+
+                    case 12:
+                        rental.simpanData();
                         berjalan = false;
-                        System.out.println(
-                                "Terima kasih telah menggunakan program.");
+                        System.out.println("Program selesai.");
                         break;
 
                     default:
                         throw new DataPenyewaanException(
-                                "Pilihan menu harus antara 1 sampai 9.");
+                            "Pilihan menu harus antara 1 sampai 12."
+                        );
+
                 }
 
             } catch (NumberFormatException e) {
