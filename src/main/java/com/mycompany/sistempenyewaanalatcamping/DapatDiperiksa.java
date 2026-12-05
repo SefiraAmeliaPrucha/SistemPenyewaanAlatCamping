@@ -8,7 +8,13 @@ package com.mycompany.sistempenyewaanalatcamping;
  *
  * @author sefir
  */
+
 public interface DapatDiperiksa {
     void periksaKondisi();
+
+    // Modul 13: versi String agar bisa ditampilkan di GUI
+    default String getPanduanPeriksaTeks(){
+        return "Periksa kondisi alat secara menyeluruh.";
+    }
     
 }

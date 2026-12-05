@@ -8,6 +8,7 @@ package com.mycompany.sistempenyewaanalatcamping;
  *
  * @author sefir
  */
+
 public class Tenda extends AlatCamping implements DapatDisewakan, DapatDiperiksa {
     private int kapasitas;
     public Tenda(String kodeAlat, String namaAlat, double hargaSewa, int stok, int kapasitas){
@@ -30,12 +31,22 @@ public class Tenda extends AlatCamping implements DapatDisewakan, DapatDiperiksa
     @Override
     public void tampilkanInfoKhusus(){
       
-        System.out.println("Kapasitas Tenda: " + this.kapasitas + "orang");
+        System.out.println("Kapasitas Tenda: " + this.kapasitas + " orang");
     }
+    @Override
+    public String getInfoTeks(){
+        return super.getInfoTeks() + "\nKapasitas   : " + this.kapasitas + " orang";
+    }
+
     @Override
     public void tampilkanStatusPenyewaan(){
         System.out.println("Tenda dapat disewakan melalui sistem penyewaan.");
     }
+    @Override
+    public String getPanduanPeriksaTeks(){
+        return "Periksa kain, tiang, dan pasak.";
+    }
+
     @Override
     public void periksaKondisi(){
         System.out.println("Pemeriksaan tenda: periksa kain, tiang, dan pasak.");

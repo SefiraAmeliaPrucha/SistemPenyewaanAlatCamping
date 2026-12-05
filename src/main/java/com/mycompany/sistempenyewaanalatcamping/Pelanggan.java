@@ -34,6 +34,10 @@ public class Pelanggan implements Serializable {
         System.out.println("ID Pelanggan : " + idPelanggan);
         System.out.println("Nama         : " + nama);
     }
+
+    // Modul 13: versi String dari tampilkanInfo()
+    public String getInfoTeks() {
+        return "ID Pelanggan : " + idPelanggan + "\n"
+             + "Nama         : " + nama;
+    }
 }
-
-

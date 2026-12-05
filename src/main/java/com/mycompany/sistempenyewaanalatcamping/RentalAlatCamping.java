@@ -212,4 +212,189 @@ public class RentalAlatCamping implements Serializable {
             return null;
         }
     }
+
+    // =====================================================
+    // ===== METHOD HELPER GUI (Modul 13) ==================
+    // Semua method mengembalikan String / melempar exception
+    // agar GUI tidak perlu bergantung pada System.out
+    // =====================================================
+
+    public static String validasiTeks(String teks, String namaField)
+            throws DataPenyewaanException {
+        if (teks == null || teks.trim().isEmpty()) {
+            throw new DataPenyewaanException(namaField + " tidak boleh kosong.");
+        }
+        return teks.trim();
+    }
+
+    public int getJumlahAlat() {
+        return daftarAlat.size();
+    }
+
+    public int getJumlahPelanggan() {
+        return daftarPelanggan.size();
+    }
+
+    public String getInfoGudangTeks() {
+        return gudang.getInfoTeks();
+    }
+
+    // Pencarian + filter jenis (dipakai live search)
+    public ArrayList<AlatCamping> cariAlatFilter(String keyword, String jenis) {
+        ArrayList<AlatCamping> hasil = new ArrayList<>();
+        String kw = (keyword == null) ? "" : keyword.trim().toLowerCase();
+
+        for (AlatCamping alat : daftarAlat) {
+            boolean cocokJenis = jenis == null || jenis.equals("Semua")
+                    || alat.getJenis().equalsIgnoreCase(jenis);
+            boolean cocokKata = kw.isEmpty()
+                    || alat.getNamaAlat().toLowerCase().contains(kw)
+                    || alat.getKodeAlat().toLowerCase().contains(kw);
+
+            if (cocokJenis && cocokKata) {
+                hasil.add(alat);
+            }
+        }
+        return hasil;
+    }
+
+    // Membuat objek alat sesuai jenis (polimorfisme) dari input GUI (String)
+    public AlatCamping tambahAlatBaru(String jenis, String kode, String nama,
+            String hargaStr, String stokStr, String khusus)
+            throws DataPenyewaanException {
+
+        jenis = validasiTeks(jenis, "Jenis alat");
+        kode = validasiTeks(kode, "Kode alat");
+        nama = validasiTeks(nama, "Nama alat");
+        khusus = validasiTeks(khusus, "Atribut khusus");
+
+        if (cariAlat(kode) != null) {
+            throw new DataPenyewaanException("Kode alat sudah digunakan.");
+        }
+
+        double harga;
+        int stok;
+        try {
+            harga = Double.parseDouble(validasiTeks(hargaStr, "Harga sewa"));
+            stok = Integer.parseInt(validasiTeks(stokStr, "Stok"));
+        } catch (NumberFormatException e) {
+            throw new DataPenyewaanException("Harga dan stok harus berupa angka.");
+        }
+
+        if (harga <= 0) {
+            throw new DataPenyewaanException("Harga sewa harus lebih dari 0.");
+        }
+        if (stok < 0) {
+            throw new DataPenyewaanException("Stok tidak boleh negatif.");
+        }
+
+        AlatCamping alatBaru;
+        switch (jenis) {
+            case "Tenda":
+            case "Carrier":
+                int angka;
+                try {
+                    angka = Integer.parseInt(khusus);
+                } catch (NumberFormatException e) {
+                    throw new DataPenyewaanException("Kapasitas harus berupa angka.");
+                }
+                if (angka <= 0) {
+                    throw new DataPenyewaanException("Kapasitas harus lebih dari 0.");
+                }
+                alatBaru = jenis.equals("Tenda")
+                        ? new Tenda(kode, nama, harga, stok, angka)
+                        : new Carrier(kode, nama, harga, stok, angka);
+                break;
+            case "Kompor":
+                alatBaru = new Kompor(kode, nama, harga, stok, khusus);
+                break;
+            case "Matras":
+                alatBaru = new Matras(kode, nama, harga, stok, khusus);
+                break;
+            default:
+                throw new DataPenyewaanException("Jenis alat tidak dikenal.");
+        }
+
+        tambahAlat(alatBaru);
+        catatAktivitas("Alat baru ditambahkan: " + nama + " dengan kode " + kode);
+        return alatBaru;
+    }
+
+    public Pelanggan tambahPelangganBaru(String id, String nama)
+            throws DataPenyewaanException {
+
+        id = validasiTeks(id, "ID pelanggan");
+        nama = validasiTeks(nama, "Nama pelanggan");
+
+        if (cariPelanggan(id) != null) {
+            throw new DataPenyewaanException("ID pelanggan sudah terdaftar.");
+        }
+
+        Pelanggan baru = new Pelanggan(id, nama);
+        tambahPelanggan(baru);
+        catatAktivitas("Pelanggan baru ditambahkan: " + nama + " dengan ID " + id);
+        return baru;
+    }
+
+    // Transaksi sewa untuk GUI: memakai TransaksiPenyewaan yang sudah ada
+    public String sewaAlat(String idPelanggan, String kodeAlat)
+            throws DataPenyewaanException {
+
+        idPelanggan = validasiTeks(idPelanggan, "ID pelanggan");
+        kodeAlat = validasiTeks(kodeAlat, "Kode alat");
+
+        Pelanggan pelanggan = cariPelanggan(idPelanggan);
+        if (pelanggan == null) {
+            throw new DataPenyewaanException(
+                    "Pelanggan dengan ID " + idPelanggan + " tidak ditemukan.");
+        }
+
+        AlatCamping alat = cariAlat(kodeAlat);
+        if (alat == null) {
+            throw new DataPenyewaanException(
+                    "Alat dengan kode " + kodeAlat + " tidak ditemukan.");
+        }
+
+        boolean berhasil = new TransaksiPenyewaan().prosesSewa(pelanggan, alat);
+        if (!berhasil) {
+            throw new DataPenyewaanException(
+                    "Transaksi gagal. Stok " + alat.getNamaAlat() + " habis.");
+        }
+
+        catatAktivitas("Pelanggan " + pelanggan.getNama() + " berhasil menyewa "
+                + alat.getNamaAlat() + ". Sisa stok: " + alat.getStok());
+
+        return "=== TRANSAKSI BERHASIL ===\n"
+                + pelanggan.getInfoTeks() + "\n\n"
+                + alat.getInfoTeks() + "\n\n"
+                + "Sisa stok sekarang: " + alat.getStok();
+    }
+
+    public String getDaftarPelangganTeks() {
+        if (daftarPelanggan.isEmpty()) {
+            return "Belum ada data pelanggan.";
+        }
+        StringBuilder sb = new StringBuilder();
+        for (Pelanggan p : daftarPelanggan.values()) {
+            sb.append(p.getInfoTeks()).append("\n----------------------\n");
+        }
+        sb.append("Jumlah pelanggan: ").append(daftarPelanggan.size());
+        return sb.toString();
+    }
+
+    public String getRiwayatTeks() {
+        File file = new File("riwayat_rental.txt");
+        if (!file.exists()) {
+            return "File riwayat belum tersedia.";
+        }
+        StringBuilder sb = new StringBuilder();
+        try (Scanner pembaca = new Scanner(file)) {
+            while (pembaca.hasNextLine()) {
+                sb.append(pembaca.nextLine()).append("\n");
+            }
+        } catch (IOException e) {
+            return "Gagal membaca file: " + e.getMessage();
+        }
+        return sb.length() == 0 ? "Riwayat masih kosong." : sb.toString();
+    }
 }

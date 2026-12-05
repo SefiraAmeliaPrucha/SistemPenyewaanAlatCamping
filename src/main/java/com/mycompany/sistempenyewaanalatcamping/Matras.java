@@ -8,6 +8,7 @@ package com.mycompany.sistempenyewaanalatcamping;
  *
  * @author sefir
  */
+
 public class Matras extends AlatCamping implements DapatDisewakan {
     private String jenisMatras;
     
@@ -30,6 +31,11 @@ public class Matras extends AlatCamping implements DapatDisewakan {
  
         System.out.println("Jenis Matras: " + this.jenisMatras);
     }
+    @Override
+    public String getInfoTeks(){
+        return super.getInfoTeks() + "\nJenis Matras: " + this.jenisMatras;
+    }
+
     @Override
     public void tampilkanStatusPenyewaan(){
         System.out.println("Matras dapat disewakan melalui sistem penyewaan.");

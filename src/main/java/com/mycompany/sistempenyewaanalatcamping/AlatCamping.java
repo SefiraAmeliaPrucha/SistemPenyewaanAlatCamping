@@ -8,6 +8,7 @@ package com.mycompany.sistempenyewaanalatcamping;
  *
  * @author sefir
  */
+
 import java.io.Serializable;
 
 public abstract class AlatCamping implements Serializable {
@@ -46,7 +47,7 @@ public abstract class AlatCamping implements Serializable {
         return this.stok;
     }
     
-    public void setKodeAlat(String KodeAlat){
+    public void setKodeAlat(String kodeAlat){
         this.kodeAlat = kodeAlat;
     }
     
@@ -62,7 +63,7 @@ public abstract class AlatCamping implements Serializable {
         if (stok >= 0) {
             this.stok = stok;
         }else{
-            System.out.println("Stok tiidak boleh negatif.");
+            System.out.println("Stok tidak boleh negatif.");
         }
     }
     
@@ -73,6 +74,27 @@ public abstract class AlatCamping implements Serializable {
         return totalAlat;
     }
     
+    // ====== Tambahan Modul 13 (dipakai oleh GUI JavaFX) ======
+    public String getJenis(){
+        return getClass().getSimpleName();
+    }
+
+    // Satu baris ringkas untuk ditampilkan di ListView
+    public String getRingkasan(){
+        return String.format("[%s] %s (%s) - Rp%.0f - Stok: %d",
+                this.kodeAlat, this.namaAlat, getJenis(),
+                this.hargaSewa, this.stok);
+    }
+
+    // Versi String dari tampilkanInfo(); subclass menambahkan info khusus
+    public String getInfoTeks(){
+        return "Kode        : " + this.kodeAlat + "\n"
+             + "Nama        : " + this.namaAlat + "\n"
+             + "Jenis       : " + getJenis() + "\n"
+             + String.format("Harga Sewa  : Rp%.0f%n", this.hargaSewa)
+             + "Stok        : " + this.stok;
+    }
+
     //Abstract Method
     public abstract void tampilkanInfoKhusus();
     

@@ -2,3 +2,18 @@ Sistem rental dibuat dengan data awal.
 Sistem rental dibuat dengan data awal.
 Pelanggan Budi berhasil menyewa Tenda Dome. Sisa stok: 4
 Pelanggan Siti berhasil menyewa Kompor Portable. Sisa stok: 2
+Sistem rental dibuat dengan data awal.
+Petugas admin login.
+Petugas logout.
+Petugas admin login.
+Petugas logout.
+Petugas admin login.
+Petugas logout.
+Petugas admin login.
+Alat baru ditambahkan: Tenda Family dengan kode T002
+Pelanggan Budi berhasil menyewa Tenda Dome. Sisa stok: 4
+Petugas logout.
+Petugas admin login.
+Petugas logout.
+Petugas admin login.
+Petugas logout.

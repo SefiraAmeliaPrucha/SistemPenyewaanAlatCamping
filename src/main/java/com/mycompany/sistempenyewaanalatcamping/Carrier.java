@@ -8,6 +8,7 @@ package com.mycompany.sistempenyewaanalatcamping;
  *
  * @author sefir
  */
+
 public class Carrier extends AlatCamping implements DapatDisewakan {
     private int kapasitasLiter;
     
@@ -31,6 +32,11 @@ public class Carrier extends AlatCamping implements DapatDisewakan {
         System.out.println("Kapasitas Carrier: " + this.kapasitasLiter + " liter");
     }
     
+    @Override
+    public String getInfoTeks(){
+        return super.getInfoTeks() + "\nKapasitas   : " + this.kapasitasLiter + " liter";
+    }
+
     @Override
     public void tampilkanStatusPenyewaan(){
         System.out.println("Carrier dapat disewakan melalui sistem penyewaan.");
