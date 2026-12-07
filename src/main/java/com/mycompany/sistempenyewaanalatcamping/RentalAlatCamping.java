@@ -7,7 +7,6 @@ package com.mycompany.sistempenyewaanalatcamping;
  *
  * @author sefir
  */
-
 import java.io.File;
 import java.io.FileWriter;
 import java.io.FileOutputStream;
@@ -19,6 +18,7 @@ import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
+import java.time.LocalDate;
 import java.util.Scanner;
 
 public class RentalAlatCamping implements Serializable {
@@ -396,5 +396,95 @@ public class RentalAlatCamping implements Serializable {
             return "Gagal membaca file: " + e.getMessage();
         }
         return sb.length() == 0 ? "Riwayat masih kosong." : sb.toString();
+    }
+
+    // =====================================================
+    // ===== METHOD TAMBAHAN MODUL 14 ======================
+    // =====================================================
+
+    // Overload: tambah alat lengkap dengan metadata dari form FXML
+    public AlatCamping tambahAlatBaru(String jenis, String kode, String nama,
+            String hargaStr, String stokStr, String khusus,
+            LocalDate tanggal, String catatan, boolean nonaktif)
+            throws DataPenyewaanException {
+
+        AlatCamping alat = tambahAlatBaru(jenis, kode, nama, hargaStr, stokStr, khusus);
+        alat.setTanggalPengadaan(tanggal);
+        alat.setCatatan(catatan);
+        alat.setNonaktif(nonaktif);
+        return alat;
+    }
+
+    public void hapusAlat(String kode) throws DataPenyewaanException {
+        AlatCamping alat = cariAlat(validasiTeks(kode, "Kode alat"));
+        if (alat == null) {
+            throw new DataPenyewaanException("Alat dengan kode " + kode + " tidak ditemukan.");
+        }
+        daftarAlat.remove(alat);
+        catatAktivitas("Alat dihapus: " + alat.getNamaAlat() + " (" + alat.getKodeAlat() + ")");
+    }
+
+    public void ubahStok(String kode, int stokBaru) throws DataPenyewaanException {
+        AlatCamping alat = cariAlat(validasiTeks(kode, "Kode alat"));
+        if (alat == null) {
+            throw new DataPenyewaanException("Alat dengan kode " + kode + " tidak ditemukan.");
+        }
+        if (stokBaru < 0) {
+            throw new DataPenyewaanException("Stok tidak boleh negatif.");
+        }
+        alat.setStok(stokBaru);
+        catatAktivitas("Stok " + alat.getNamaAlat() + " diubah menjadi " + stokBaru);
+    }
+
+    // Overload: pelanggan dengan email dan nomor telepon
+    public Pelanggan tambahPelangganBaru(String id, String nama, String email, String telp)
+            throws DataPenyewaanException {
+
+        id = validasiTeks(id, "ID pelanggan");
+        nama = validasiTeks(nama, "Nama pelanggan");
+
+        if (cariPelanggan(id) != null) {
+            throw new DataPenyewaanException("ID pelanggan sudah terdaftar.");
+        }
+
+        Pelanggan baru = new Pelanggan(id, nama, email, telp);
+        tambahPelanggan(baru);
+        catatAktivitas("Pelanggan baru ditambahkan: " + nama + " dengan ID " + id);
+        return baru;
+    }
+
+    // Daftar pelanggan terurut (untuk ListView dan ComboBox)
+    public ArrayList<Pelanggan> getDaftarPelanggan() {
+        ArrayList<Pelanggan> hasil = new ArrayList<>(daftarPelanggan.values());
+        hasil.sort((a, b) -> a.getIdPelanggan().compareToIgnoreCase(b.getIdPelanggan()));
+        return hasil;
+    }
+
+    // Overload transaksi: tanggal, durasi, total biaya, dan aturan alat nonaktif
+    public String sewaAlat(String idPelanggan, String kodeAlat, LocalDate tanggal, int durasiHari)
+            throws DataPenyewaanException {
+
+        if (tanggal == null) {
+            throw new DataPenyewaanException("Tanggal sewa wajib diisi.");
+        }
+        if (durasiHari < 1) {
+            throw new DataPenyewaanException("Durasi sewa minimal 1 hari.");
+        }
+
+        AlatCamping alat = cariAlat(validasiTeks(kodeAlat, "Kode alat"));
+        if (alat != null && alat.isNonaktif()) {
+            throw new DataPenyewaanException(
+                    alat.getNamaAlat() + " sedang nonaktif (perawatan) dan tidak dapat disewa.");
+        }
+
+        String hasil = sewaAlat(idPelanggan, kodeAlat);   // method lama (Modul 13)
+        double total = alat.getHargaSewa() * durasiHari;
+
+        catatAktivitas("Detail sewa: " + alat.getNamaAlat() + ", mulai " + tanggal
+                + ", " + durasiHari + " hari, total Rp" + String.format("%.0f", total));
+
+        return hasil + "\n\nTanggal sewa : " + tanggal
+                + "\nDurasi       : " + durasiHari + " hari"
+                + "\nTotal biaya  : Rp" + String.format("%.0f", total);
     }
 }

@@ -17,3 +17,12 @@ Petugas admin login.
 Petugas logout.
 Petugas admin login.
 Petugas logout.
+Petugas admin login.
+Petugas admin login.
+Petugas admin login.
+Petugas logout.
+Petugas admin login.
+Alat baru ditambahkan: Tenda Instan dengan kode T003
+Pelanggan baru ditambahkan: Prucha dengan ID P004
+Pelanggan Prucha berhasil menyewa Tenda Instan. Sisa stok: 2
+Detail sewa: Tenda Instan, mulai 2026-12-07, 3 hari, total Rp135000

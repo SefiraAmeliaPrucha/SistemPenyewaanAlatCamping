@@ -31,7 +31,7 @@ public class Gudang implements Serializable {
         System.out.println("Kapasitas   : " + kapasitas + " alat");
     }
 
-    // Modul 13: versi String dari tampilkanInfoGudang()
+
     public String getInfoTeks() {
         return "Nama Gudang : " + namaGudang + "\n"
              + "Lokasi      : " + lokasi + "\n"
