@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<!-- VIEW: murni struktur visual. Logika ada di LoginController -->
+<VBox alignment="CENTER" spacing="15" prefWidth="420" prefHeight="380"
+      xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.mycompany.sistempenyewaanalatcamping.controller.LoginController">
+    <padding>
+        <Insets top="30" right="30" bottom="30" left="30"/>
+    </padding>
+
+    <Label text="RENTAL ALAT CAMPING"
+           style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #2e7d32;"/>
+    <Label text="Silakan login sebagai petugas"/>
+
+    <GridPane alignment="CENTER" hgap="10" vgap="4">
+        <Label text="Username:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+        <TextField fx:id="tfUsername" promptText="Username" prefWidth="210"
+                   GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+        <Label fx:id="lblErrorUser" style="-fx-text-fill: red; -fx-font-size: 11px;"
+               GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+        <Label text="Password:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+        <PasswordField fx:id="pfPassword" promptText="Password (min. 6 karakter)" prefWidth="210"
+                       onAction="#handleLogin" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+        <Label fx:id="lblErrorPass" style="-fx-text-fill: red; -fx-font-size: 11px;"
+               GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+    </GridPane>
+
+    <HBox alignment="CENTER" spacing="10">
+        <Button fx:id="btnLogin" text="Masuk" prefWidth="100" onAction="#handleLogin"/>
+        <Button fx:id="btnReset" text="Reset" prefWidth="100" onAction="#handleReset"/>
+    </HBox>
+
+    <Label text="Hint: admin / admin123 (Enter = masuk, Esc = reset)"
+           style="-fx-text-fill: #78909c; -fx-font-size: 11px;"/>
+</VBox>

@@ -3,9 +3,9 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<!-- Modul 14: Dashboard dibangun deklaratif (FXML). Logika ada di DashboardController -->
+<!-- Modul 15: VIEW murni deklaratif (FXML). Logika ada di DashboardController -->
 <BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="com.mycompany.sistempenyewaanalatcamping.DashboardController">
+            fx:controller="com.mycompany.sistempenyewaanalatcamping.controller.DashboardController">
 
     <!-- ============ TOP: navbar ============ -->
     <top>
@@ -206,7 +206,7 @@
     <bottom>
         <HBox style="-fx-background-color: #cfd8dc;">
             <padding><Insets top="6" right="12" bottom="6" left="12"/></padding>
-            <Label fx:id="lblStatus" text="Siap."/>
+            <Label fx:id="lblStatus" text="Siap. (Ctrl+S = simpan data)"/>
         </HBox>
     </bottom>
 </BorderPane>
